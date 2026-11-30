@@ -35,11 +35,11 @@ def main():
             trim.run()
         elif choice.startswith("6."):
             repair.run()
+        elif choice.startswith("7."):
+            manage_tools()
         else:
             console.print("\n[yellow]This module hasn't been wired up yet.[/yellow]")
             input("Press Enter to return to menu...")
-        elif choice.startswith("7."):
-            manage_tools()
 
 if __name__ == "__main__":
     log_event("INFO", "main", "VidShell started.")
