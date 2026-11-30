@@ -14,10 +14,17 @@ jobs:
           python-version: "3.12"
 
       - name: Install packages
-        run: pip install PySide6-Essentials pymupdf pyinstaller
+        run: |
+          pip install -r requirements.txt
+          pip install pyinstaller
 
       - name: Build single exe
-        run: pyinstaller --onefile --windowed --name VidShell main.py
+        run: >
+          pyinstaller --onefile --console --name VidShell
+          --icon assets/vidshell.ico
+          --collect-data pyfiglet
+          --add-data "utils/vidshell_trim.lua;utils"
+          main.py
 
       - uses: actions/upload-artifact@v4
         with:
