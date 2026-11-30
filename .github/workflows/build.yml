@@ -18,9 +18,9 @@ jobs:
           pip install -r requirements.txt
           pip install pyinstaller
 
-      - name: Build single exe
+      - name: Build folder app
         run: >
-          pyinstaller --onefile --console --name VidShell
+          pyinstaller --onedir --console --name VidShell --collect-all py7zr
           --icon assets/vidshell.ico
           --collect-data pyfiglet
           --add-data "utils/vidshell_trim.lua;utils"
@@ -29,5 +29,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: VidShell
-          path: dist/VidShell.exe
+          path: dist/VidShell/
           retention-days: 1

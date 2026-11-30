@@ -15,25 +15,11 @@ from rich.live import Live
 import threading
 console = Console()
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-
-def get_bin(name):
-    exe_name = f"{name}.exe" if os.name == "nt" else name
-    local = os.path.join(ROOT_DIR, "bin", exe_name)
-    return local if os.path.exists(local) else name
-
-def safe_name(name, max_len):
-    """Keeps table columns aligned: non-Latin characters become '?'."""
-    cleaned = "".join(ch if ord(ch) < 0x250 else "?" for ch in name)
-    return cleaned if len(cleaned) <= max_len else cleaned[:max_len - 3] + "..."
-
-def check_binary(name):
-    exe_name = f"{name}.exe" if os.name == "nt" else name
-    local = os.path.join(ROOT_DIR, "bin", exe_name)
-    return os.path.exists(local) or shutil.which(name) is not None
-
-
+if getattr(sys, "frozen", False):
+    ROOT_DIR = os.path.dirname(sys.executable)
+else:
+    ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    
 def format_duration(seconds):
     """Formats seconds into HH:MM:SS.mmm (e.g., 00:10:34.986)."""
     if not seconds or seconds <= 0:

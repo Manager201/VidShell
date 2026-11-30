@@ -9,17 +9,7 @@ from utils.ui import render_header
 
 console = Console()
 
-
-def set_window_size(cols=120, lines=36):
-    if os.name == "nt":
-        os.system(f"mode con: cols={cols} lines={lines}")
-    else:
-        sys.stdout.write(f"\x1b[8;{lines};{cols}t")
-        sys.stdout.flush()
-
-
 def main():
-    set_window_size()
     while True:
         render_header()
 
@@ -48,7 +38,8 @@ def main():
         else:
             console.print("\n[yellow]This module hasn't been wired up yet.[/yellow]")
             input("Press Enter to return to menu...")
-
+        elif choice.startswith("7."):
+            manage_tools()
 
 if __name__ == "__main__":
     log_event("INFO", "main", "VidShell started.")
